@@ -1,0 +1,79 @@
+/* =========================================================
+   Fuga Neón: interfaz
+   Paleta: noche violeta, rosa neón, cian, amarillo y verde dinero
+   ========================================================= */
+:root {
+  --noche: #120626;
+  --panel: rgba(18, 6, 38, 0.78);
+  --rosa: #FF2E88;
+  --cian: #24D9F2;
+  --amarillo: #FFE14D;
+  --verde: #3DF2A0;
+  --rojo: #FF2D55;
+  --texto: #F4ECFF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--noche); color: var(--texto); font-family: "Chakra Petch", system-ui, sans-serif; }
+#juego { display: block; width: 100vw; height: 100vh; outline: none; }
+[hidden] { display: none !important; }
+kbd { font-family: inherit; font-weight: 700; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-bottom-width: 3px; border-radius: 6px; padding: .05rem .4rem; font-size: .85em; }
+:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+
+/* ---------- HUD ---------- */
+.hud {
+  position: fixed; top: 12px; left: 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center;
+  background: var(--panel); border: 1px solid rgba(255, 46, 136, .5); border-radius: 14px; padding: 10px 16px;
+  backdrop-filter: blur(6px); max-width: calc(100vw - 220px);
+}
+.hud-bloque { display: flex; flex-direction: column; line-height: 1.1; }
+.etiqueta { font-size: .68rem; opacity: .7; letter-spacing: .02em; }
+.hud strong { font-size: 1.25rem; }
+.dinero { color: var(--verde); }
+.banco { color: var(--amarillo); }
+.estrellas { color: #6E5A99; letter-spacing: 2px; }
+.estrellas.buscado { color: var(--rojo); text-shadow: 0 0 10px var(--rojo); animation: alerta .6s steps(2) infinite; }
+@keyframes alerta { 50% { color: #FF9AB0; } }
+.barras { display: grid; gap: 4px; min-width: 150px; }
+.barra { display: grid; grid-template-columns: 42px 1fr; align-items: center; font-size: .7rem; }
+.barra > div { height: 8px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; }
+.barra i { display: block; height: 100%; border-radius: 99px; transition: width .15s; }
+.salud { background: linear-gradient(90deg, var(--rojo), var(--rosa)); }
+.nitro { background: linear-gradient(90deg, var(--cian), #8AF3FF); }
+
+#minimapa { position: fixed; top: 12px; right: 12px; border: 2px solid var(--cian); border-radius: 10px; box-shadow: 0 0 18px rgba(36,217,242,.45); background: var(--noche); }
+.ciudad { position: fixed; right: 14px; top: 152px; font-size: .75rem; opacity: .6; }
+
+.mensajes { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); list-style: none; text-align: center; pointer-events: none; }
+.mensajes li { font-family: "Bungee", sans-serif; font-size: 1.4rem; margin-bottom: 4px; text-shadow: 0 0 12px currentColor; }
+.mensajes .dinero { color: var(--verde); }
+.mensajes .exito { color: var(--amarillo); }
+.mensajes .peligro { color: var(--rojo); }
+.mensajes .info { color: var(--cian); }
+
+/* ---------- Pantallas ---------- */
+.pantalla { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(18, 6, 38, .55); backdrop-filter: blur(3px); padding: 1rem; }
+.tarjeta { background: var(--panel); border: 2px solid var(--rosa); border-radius: 24px; padding: 2rem 2.2rem; max-width: 460px; text-align: center; box-shadow: 0 0 40px rgba(255, 46, 136, .35); }
+.tarjeta h1 { font-family: "Bungee", sans-serif; font-weight: 400; font-size: clamp(3rem, 12vw, 5rem); line-height: .95; color: var(--cian); text-shadow: 0 0 18px var(--cian); }
+.tarjeta h1 span { color: var(--rosa); text-shadow: 0 0 22px var(--rosa); }
+.tarjeta h2 { font-family: "Bungee", sans-serif; font-weight: 400; font-size: 2rem; color: var(--amarillo); margin-bottom: .6rem; }
+.bajada { margin: 1.2rem 0; line-height: 1.5; }
+.bajada .v { color: var(--verde); } .bajada .a { color: var(--amarillo); }
+.controles { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1rem; text-align: left; font-size: .9rem; margin-bottom: 1.4rem; }
+.boton { font-family: "Bungee", sans-serif; font-size: 1.3rem; background: var(--rosa); color: #fff; border: 0; border-radius: 14px; padding: .8rem 2.2rem; cursor: pointer; box-shadow: 0 6px 0 #A3155A, 0 0 24px rgba(255,46,136,.6); }
+.boton:active { transform: translateY(4px); box-shadow: 0 2px 0 #A3155A; }
+.record, .pista, .stats { margin-top: .9rem; font-size: .9rem; opacity: .85; }
+.puntaje { font-family: "Bungee", sans-serif; font-size: 3rem; color: var(--verde); text-shadow: 0 0 16px var(--verde); }
+
+/* ---------- Controles táctiles ---------- */
+.tactil { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .tactil { display: flex; justify-content: space-between; position: fixed; bottom: 18px; left: 12px; right: 12px; pointer-events: none; }
+  .tactil > div { display: flex; gap: 8px; pointer-events: auto; }
+  .tactil button { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--cian); background: rgba(18,6,38,.7); color: var(--texto); font-size: 1.4rem; font-family: inherit; touch-action: none; }
+  .tactil .gas { border-color: var(--verde); }
+  .tactil .turbo { border-color: var(--amarillo); font-size: .9rem; }
+  .hud { max-width: calc(100vw - 24px); top: 152px; }
+  #minimapa { width: 140px; height: 103px; }
+  .ciudad { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

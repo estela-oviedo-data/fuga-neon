@@ -1,0 +1,14 @@
+{
+  "name": "fuga-neon",
+  "version": "1.0.0",
+  "description": "Juego arcade de persecuciones en una ciudad costera generada proceduralmente. JavaScript puro + Canvas, con tests.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/mapa.test.js tests/fisica.test.js tests/policia.test.js tests/juego.test.js",
+    "start": "npx --yes http-server -c-1 -p 8080 ."
+  },
+  "keywords": ["game", "javascript", "canvas", "procedural-generation", "pathfinding"],
+  "author": "Estela Oviedo Cortez",
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}

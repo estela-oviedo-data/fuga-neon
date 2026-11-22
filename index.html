@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Fuga Neón: juego arcade de persecuciones en una ciudad costera generada al azar. Recogé el botín, escapá de la policía y llevá el dinero al garaje.">
+  <title>Fuga Neón · Juego arcade de persecuciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+  <canvas id="juego" tabindex="0" aria-label="Ciudad del juego vista desde arriba"></canvas>
+
+  <!-- HUD -->
+  <header class="hud" aria-live="off">
+    <div class="hud-bloque">
+      <span class="etiqueta">Encima</span>
+      <strong id="hudDinero" class="dinero">$0</strong>
+    </div>
+    <div class="hud-bloque">
+      <span class="etiqueta">Guardado</span>
+      <strong id="hudBanco" class="banco">$0</strong>
+    </div>
+    <div class="hud-bloque">
+      <span class="etiqueta">Búsqueda</span>
+      <strong id="hudEstrellas" class="estrellas">☆☆☆☆☆</strong>
+    </div>
+    <div class="hud-bloque">
+      <span class="etiqueta">Tiempo</span>
+      <strong id="hudTiempo">3:00</strong>
+    </div>
+    <div class="barras">
+      <div class="barra"><span>Salud</span><div><i id="barraSalud" class="salud"></i></div></div>
+      <div class="barra"><span>Nitro</span><div><i id="barraNitro" class="nitro"></i></div></div>
+    </div>
+  </header>
+
+  <canvas id="minimapa" width="180" height="132" aria-label="Minimapa"></canvas>
+  <ul id="mensajes" class="mensajes"></ul>
+  <p class="ciudad">Ciudad #<span id="ciudad">2026</span></p>
+
+  <!-- Controles táctiles -->
+  <div class="tactil" aria-hidden="true">
+    <div class="tactil-izq">
+      <button data-accion="izquierda">◀</button>
+      <button data-accion="derecha">▶</button>
+    </div>
+    <div class="tactil-der">
+      <button data-accion="turbo" class="turbo">N₂O</button>
+      <button data-accion="frenar">▼</button>
+      <button data-accion="acelerar" class="gas">▲</button>
+    </div>
+  </div>
+
+  <!-- Pantallas -->
+  <section id="pantallaInicio" class="pantalla">
+    <div class="tarjeta">
+      <h1>Fuga<br><span>Neón</span></h1>
+      <p class="bajada">Recogé el botín <b class="v">$</b>, escapá de la policía y llevá el dinero al garaje <b class="a">G</b> antes de que termine el tiempo.</p>
+      <ul class="controles">
+        <li><kbd>W</kbd><kbd>↑</kbd> acelerar</li>
+        <li><kbd>S</kbd><kbd>↓</kbd> frenar / reversa</li>
+        <li><kbd>A</kbd><kbd>D</kbd> girar</li>
+        <li><kbd>Shift</kbd> nitro</li>
+        <li><kbd>P</kbd> pausa</li>
+      </ul>
+      <button id="jugar" class="boton">Jugar</button>
+      <p class="record">Récord: <span id="record">$0</span></p>
+    </div>
+  </section>
+
+  <section id="pantallaPausa" class="pantalla" hidden>
+    <div class="tarjeta"><h2>Pausa</h2><p>Apretá <kbd>P</kbd> para seguir.</p></div>
+  </section>
+
+  <section id="pantallaFin" class="pantalla" hidden>
+    <div class="tarjeta">
+      <h2 id="finTitulo">Fin</h2>
+      <p class="puntaje" id="finPuntaje">$0</p>
+      <p id="finRecord"></p>
+      <p class="stats" id="finStats"></p>
+      <button id="reintentar" class="boton">Jugar otra vez</button>
+      <p class="pista">o apretá <kbd>R</kbd></p>
+    </div>
+  </section>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

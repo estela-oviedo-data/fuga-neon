@@ -1,0 +1,21 @@
+# Integración continua: corre los tests en cada push y pull request.
+# Si algún test falla, GitHub lo marca en rojo antes de que el error llegue a producción.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm test
