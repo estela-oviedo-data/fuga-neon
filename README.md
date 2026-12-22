@@ -1,13 +1,13 @@
 # Fuga Neón 🌴🚓
 
-![Tests](https://github.com/Rumenco1221/fuga-neon/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/estela-oviedo-data/fuga-neon/actions/workflows/tests.yml/badge.svg)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black&style=for-the-badge)
 ![Canvas](https://img.shields.io/badge/Canvas_2D-FF2E88?style=for-the-badge)
 ![Node.js test](https://img.shields.io/badge/tests-node%3Atest-339933?logo=nodedotjs&logoColor=white&style=for-the-badge)
 
 Juego arcade de persecuciones con vista desde arriba, ambientado en una **ciudad costera de neón generada al azar**. Recogés bolsas de dinero, la policía te persigue cada vez con más patrulleros, y tenés que llevar el botín a tu garaje antes de que te atrapen.
 
-**🎮 Jugar ahora:** https://rumenco1221.github.io/fuga-neon/
+**🎮 Jugar ahora:** https://estela-oviedo-data.github.io/fuga-neon/
 
 ![Persecución en Fuga Neón](images/captura-persecucion.png)
 
@@ -121,7 +121,7 @@ También podés usar la extensión **Live Server** de VS Code sobre `index.html`
 ## Autora
 
 **Estela Oviedo Cortez**: desarrolladora Full Stack en formación.
-[LinkedIn](https://www.linkedin.com/in/estela-oviedo-cortez-796303228) · [GitHub](https://github.com/Rumenco1221) · [Portfolio](https://rumenco1221.github.io/portfolio-neon/)
+[LinkedIn](https://www.linkedin.com/in/estela-oviedo-cortez-796303228) · [GitHub](https://github.com/estela-oviedo-data) · [Portfolio](https://estela-oviedo-data.github.io/portfolio-neon/)
 
 ## Licencia
 
